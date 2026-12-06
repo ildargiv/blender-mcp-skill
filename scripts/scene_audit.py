@@ -34,7 +34,11 @@ def mesh_stats(obj):
         bm = bmesh.new()
         bm.from_mesh(me)
         try:
-            st["nonmanifold_edges"] = sum(1 for e in bm.edges if not e.is_manifold)
+            # boundary edges (open surfaces) are reported separately:
+            # they are often intentional (planes, open shades), unlike true non-manifold
+            st["nonmanifold_edges"] = sum(
+                1 for e in bm.edges if not e.is_manifold and not e.is_boundary
+            )
             st["boundary_edges"] = sum(1 for e in bm.edges if e.is_boundary)
             st["loose_verts"] = sum(1 for v in bm.verts if not v.link_edges)
         finally:

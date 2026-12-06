@@ -529,8 +529,8 @@ def mesh_issues(obj, max_faces=500_000):
     bm.from_mesh(me)
     try:
         return {
-            "nonmanifold_edges": sum(1 for e in bm.edges if not e.is_manifold),
-            "boundary_edges": sum(1 for e in bm.edges if e.is_boundary),
+            "nonmanifold_edges": sum(1 for e in bm.edges if not e.is_manifold and not e.is_boundary),
+            "boundary_edges": sum(1 for e in bm.edges if e.is_boundary),   # открытые поверхности
             "loose_verts": sum(1 for v in bm.verts if not v.link_edges),
             "ngons": sum(1 for f in bm.faces if len(f.verts) > 4),
             "degenerate_faces": sum(1 for f in bm.faces if f.calc_area() < 1e-9),
